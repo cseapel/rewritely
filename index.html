@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Writing Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: 18px;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 260px;
+      resize: vertical;
+    }
+
+    .output {
+      min-height: 260px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+
+    .controls-group {
+      margin-bottom: 18px;
+    }
+
+    .controls-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #111827;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .footer-card {
+      background: #111827;
+      color: white;
+    }
+
+    .footer-card p {
+      color: #d1d5db;
+      line-height: 1.7;
+    }
+
+    code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Natural Writing Studio</div>
+    <h1>Rewrite text so it feels clearer, smoother, and more natural.</h1>
+    <p class="subtitle">
+      A simple writing improver that refines tone and readability while preserving the original meaning.
+    </p>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="row">
+            <h2>Input</h2>
+            <span id="inputCount">0 words</span>
+          </div>
+
+          <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+
+          <div class="button-row">
+            <button class="btn-primary" id="loadExample">Load example</button>
+            <button class="btn-secondary" id="clearInput">Clear</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+          <div class="row">
+            <h2>Rewritten Output</h2>
+            <span id="outputCount">0 words</span>
+          </div>
+
+          <div class="output" id="outputText">Your rewritten text will appear here.</div>
+
+          <div class="button-row">
+            <button class="btn-primary" id="rewriteBtn">Rewrite Text</button>
+            <button class="btn-secondary" id="copyBtn">Copy Result</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Controls</h2>
+
+          <div class="controls-group">
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="natural">Natural</option>
+              <option value="friendly">Friendly</option>
+              <option value="professional">Professional</option>
+              <option value="confident">Confident</option>
+            </select>
+          </div>
+
+          <div class="controls-group">
+            <label for="readingLevel">Reading Level</label>
+            <select id="readingLevel">
+              <option value="simple">Simple</option>
+              <option value="general" selected>General</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+
+          <div class="controls-group">
+            <label for="lengthMode">Length</label>
+            <select id="lengthMode">
+              <option value="shorter">Shorter</option>
+              <option value="same" selected>About the same</option>
+              <option value="longer">Longer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+          <h2>Style Options</h2>
+          <div class="toggle-list">
+            <label class="toggle-item"><input type="checkbox" id="simplify" checked> Simplify wording</label>
+            <label class="toggle-item"><input type="checkbox" id="varySentences" checked> Vary sentences</label>
+            <label class="toggle-item"><input type="checkbox" id="removeJargon" checked> Reduce jargon</label>
+            <label class="toggle-item"><input type="checkbox" id="activeVoice" checked> Prefer active voice</label>
+            <label class="toggle-item"><input type="checkbox" id="warmer"> Make warmer</label>
+            <label class="toggle-item"><input type="checkbox" id="professionalPolish"> Polish ending</label>
+          </div>
+        </div>
+
+        <div class="card footer-card" style="margin-top: 24px;">
+          <h2>How to upgrade this</h2>
+          <p>
+            This version runs entirely in the browser with local rewrite logic.
+            Later, you can connect it to an API and replace the browser logic with a backend request.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const inputCount = document.getElementById("inputCount");
+    const outputCount = document.getElementById("outputCount");
+
+    const tone = document.getElementById("tone");
+    const readingLevel = document.getElementById("readingLevel");
+    const lengthMode = document.getElementById("lengthMode");
+
+    const simplify = document.getElementById("simplify");
+    const varySentences = document.getElementById("varySentences");
+    const removeJargon = document.getElementById("removeJargon");
+    const activeVoice = document.getElementById("activeVoice");
+    const warmer = document.getElementById("warmer");
+    const professionalPolish = document.getElementById("professionalPolish");
+
+    const exampleText = "Our organization aims to utilize advanced strategies in order to facilitate improved communication among stakeholders. It is important to note that this initiative has the ability to generate a significant amount of value for the team. However, implementation may require additional coordination.";
+
+    function wordCount(text) {
+      return text.trim() ? text.trim().split(/\s+/).length : 0;
+    }
+
+    function updateCounts() {
+      inputCount.textContent = `${wordCount(inputText.value)} words`;
+      const outputValue = outputText.textContent === "Your rewritten text will appear here." ? "" : outputText.textContent;
+      outputCount.textContent = `${wordCount(outputValue)} words`;
+    }
+
+    function splitSentences(text) {
+      return text
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(/(?<=[.!?])\s+/)
+        .filter(Boolean);
+    }
+
+    function rewriteSentence(sentence, index, total) {
+      let s = sentence.trim();
+      if (!s) return s;
+
+      const replacements = [
+        [/\butilize\b/gi, "use"],
+        [/\bleverage\b/gi, "use"],
+        [/\bfacilitate\b/gi, "help"],
+        [/\bcommence\b/gi, "start"],
+        [/\bterminate\b/gi, "end"],
+        [/\bendeavor\b/gi, "try"],
+        [/\bapproximately\b/gi, "about"],
+        [/\bsubsequently\b/gi, "then"],
+        [/\bmoreover\b/gi, "also"],
+        [/\bnevertheless\b/gi, "still"],
+        [/\bin order to\b/gi, "to"],
+        [/\bdue to the fact that\b/gi, "because"],
+        [/\bat this point in time\b/gi, "now"],
+        [/\bfor the purpose of\b/gi, "for"],
+        [/\bhas the ability to\b/gi, "can"],
+        [/\bis able to\b/gi, "can"],
+        [/\ba significant amount of\b/gi, "many"],
+        [/\ba large number of\b/gi, "many"],
+        [/\bit is important to note that\b/gi, ""]
+      ];
+
+      replacements.forEach(([pattern, replacement]) => {
+        s = s.replace(pattern, replacement);
+      });
+
+      if (removeJargon.checked) {
+        s = s
+          .replace(/\bsynergy\b/gi, "teamwork")
+          .replace(/\bbandwidth\b/gi, "time")
+          .replace(/\bparadigm\b/gi, "approach")
+          .replace(/\boptimization\b/gi, "improvement")
+          .replace(/\bstakeholders\b/gi, "people involved");
+      }
+
+      if (simplify.checked) {
+        s = s
+          .replace(/\bHowever,\s*/g, "But ")
+          .replace(/\bTherefore,\s*/g, "So ")
+          .replace(/\bIn addition,\s*/g, "Also, ")
+          .replace(/\bFurthermore,\s*/g, "Also, ");
+      }
+
+      if (activeVoice.checked) {
+        s = s
+          .replace(/\bwas completed by\b/gi, "was done by")
+          .replace(/\bis being conducted by\b/gi, "is being run by");
+      }
+
+      if (tone.value === "friendly") {
+        if (index === 0) s = "Here’s the simple version: " + s;
+      } else if (tone.value === "professional") {
+        s = s.replace(/\bI think\b/gi, "I believe");
+      } else if (tone.value === "confident") {
+        s = s.replace(/\bmay\b/gi, "can").replace(/\bmight\b/gi, "can");
+      }
+
+      if (warmer.checked && index === 0) {
+        s = "To put it simply, " + s;
+      }
+
+      if (professionalPolish.checked && index === total - 1) {
+        s = "Overall, " + s.charAt(0).toLowerCase() + s.slice(1);
+      }
+
+      if (readingLevel.value === "simple") {
+        s = s
+          .replace(/\bcomplex\b/gi, "hard")
+          .replace(/\badditional\b/gi, "more")
+          .replace(/\bassist\b/gi, "help")
+          .replace(/\brequire\b/gi, "need");
+      } else if (readingLevel.value === "expert") {
+        s = s
+          .replace(/\bhelp\b/gi, "assist")
+          .replace(/\buse\b/gi, "utilize");
+      }
+
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    function rewriteText() {
+      const input = inputText.value.trim();
+      if (!input) {
+        outputText.textContent = "Your rewritten text will appear here.";
+        updateCounts();
+        return;
+      }
+
+      let sentences = splitSentences(input);
+      let rewritten = sentences.map((s, i) => rewriteSentence(s, i, sentences.length));
+
+      if (varySentences.checked && rewritten.length > 2) {
+        rewritten = rewritten.map((s, i) => {
+          if (i % 2 === 1 && s.endsWith(".")) {
+            return s.slice(0, -1);
+          }
+          return s;
+        });
+      }
+
+      let joined = rewritten.join(" ")
+        .replace(/\s+,/g, ",")
+        .replace(/\s+\./g, ".")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+      if (lengthMode.value === "shorter") {
+        const shorterSentences = splitSentences(joined);
+        joined = shorterSentences
+          .slice(0, Math.max(1, Math.ceil(shorterSentences.length * 0.7)))
+          .join(" ");
+      }
+
+      if (lengthMode.value === "longer") {
+        joined += " It keeps the original meaning while making the wording smoother and easier to read.";
+      }
+
+      outputText.textContent = joined || "Your rewritten text will appear here.";
+      updateCounts();
+    }
+
+    document.getElementById("rewriteBtn").addEventListener("click", rewriteText);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = outputText.textContent;
+      if (!text || text === "Your rewritten text will appear here.") return;
+      await navigator.clipboard.writeText(text);
+      alert("Copied to clipboard");
+    });
+
+    document.getElementById("loadExample").addEventListener("click", () => {
+      inputText.value = exampleText;
+      updateCounts();
+    });
+
+    document.getElementById("clearInput").addEventListener("click", () => {
+      inputText.value = "";
+      outputText.textContent = "Your rewritten text will appear here.";
+      updateCounts();
+    });
+
+    inputText.addEventListener("input", updateCounts);
+    updateCounts();
+  </script>
+</body>
+</html>
